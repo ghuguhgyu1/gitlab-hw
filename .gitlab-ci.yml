@@ -1,0 +1,25 @@
+stages:
+  - test
+  - build
+
+test:
+  stage: test
+  image: golang:1.23-alpine
+  script:
+    - go test ./...
+  rules:
+    - changes:
+        - "*.go"
+        - "**/*.go"
+
+build:
+  stage: build
+  image: golang:1.23-alpine
+  needs: []
+  script:
+    - mkdir -p dist
+    - go build -o dist/app .
+  artifacts:
+    paths:
+      - dist/app
+    expire_in: 1 week
